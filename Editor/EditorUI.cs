@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -178,13 +179,13 @@ namespace Inkubator.Editor
             var trt = title.rectTransform; trt.anchorMin = new Vector2(0, 1); trt.anchorMax = new Vector2(1, 1); trt.pivot = new Vector2(0.5f, 1);
             trt.offsetMin = new Vector2(Gutter, -70); trt.offsetMax = new Vector2(-Gutter, -26);
 
-            var sub = UIFactory.Text("Sub", "Design and export complete tattoo modpacks.", card.transform, 14, TextAnchor.UpperCenter);
+            var sub = UIFactory.Text("Sub", L10n.T("Design and export complete tattoo modpacks."), card.transform, 14, TextAnchor.UpperCenter);
             sub.color = Theme.TextMuted; sub.raycastTarget = false;
             var subrt = sub.rectTransform; subrt.anchorMin = new Vector2(0, 1); subrt.anchorMax = new Vector2(1, 1); subrt.pivot = new Vector2(0.5f, 1);
             subrt.offsetMin = new Vector2(Gutter, -98); subrt.offsetMax = new Vector2(-Gutter, -74);
 
             // New pack - the one primary CTA, centered.
-            var (newGO, newBtn, _) = UIFactory.ButtonWithLabel("New", "New pack", card.transform, Accent, 210, 50);
+            var (newGO, newBtn, _) = UIFactory.ButtonWithLabel("New", L10n.T("New pack"), card.transform, Accent, 210, 50);
             var nrt = newGO.GetComponent<RectTransform>(); nrt.anchorMin = new Vector2(0.5f, 1); nrt.anchorMax = new Vector2(0.5f, 1); nrt.pivot = new Vector2(0.5f, 1);
             nrt.anchoredPosition = new Vector2(0, -118); nrt.sizeDelta = new Vector2(210, 50);
             SetLeadingIcon(newGO, "add");
@@ -197,7 +198,7 @@ namespace Inkubator.Editor
             dvrt.offsetMin = new Vector2(Gutter, -181); dvrt.offsetMax = new Vector2(-Gutter, -180);
 
             List<string> projects = ProjectStore.List();
-            TopLabel(card.transform, "YP", "Your packs (" + projects.Count + ")", -192, 22, 15, FontStyle.Bold);
+            TopLabel(card.transform, "YP", L10n.T("Your packs ({0})", projects.Count), -192, 22, 15, FontStyle.Bold);
             // small "open packs folder" affordance (manual access to the project folders)
             var openF = IconButton(card.transform, ToolIcons.Get("folder"), Theme.Button);
             var ofrt = openF.GetComponent<RectTransform>();
@@ -230,7 +231,7 @@ namespace Inkubator.Editor
                 var eimg = empty.GetComponent<Image>(); if (eimg != null) { eimg.sprite = Theme.RoundedSprite(); eimg.type = Image.Type.Sliced; eimg.raycastTarget = false; }
                 var ert = empty.GetComponent<RectTransform>(); ert.anchorMin = new Vector2(0, 1); ert.anchorMax = new Vector2(1, 1); ert.pivot = new Vector2(0.5f, 1);
                 ert.offsetMin = new Vector2(0, -80); ert.offsetMax = new Vector2(0, -4);
-                var et = UIFactory.Text("EmptyT", "No packs yet.\nCreate your first one above.", empty.transform, 13, TextAnchor.MiddleCenter);
+                var et = UIFactory.Text("EmptyT", L10n.T("No packs yet.\nCreate your first one above."), empty.transform, 13, TextAnchor.MiddleCenter);
                 et.color = Theme.TextMuted; et.raycastTarget = false;
                 var etrt = et.rectTransform; etrt.anchorMin = Vector2.zero; etrt.anchorMax = Vector2.one; etrt.offsetMin = new Vector2(12, 6); etrt.offsetMax = new Vector2(-12, -6);
             }
@@ -242,7 +243,7 @@ namespace Inkubator.Editor
             }
 
             // Back to hub - bottom of the card.
-            var (backGO, backBtn, _) = UIFactory.ButtonWithLabel("Back", "Back to hub", card.transform, Btn, 220, 44);
+            var (backGO, backBtn, _) = UIFactory.ButtonWithLabel("Back", L10n.T("Back to hub"), card.transform, Btn, 220, 44);
             var brt = backGO.GetComponent<RectTransform>(); brt.anchorMin = new Vector2(0.5f, 0); brt.anchorMax = new Vector2(0.5f, 0); brt.pivot = new Vector2(0.5f, 0);
             brt.anchoredPosition = new Vector2(0, 18); brt.sizeDelta = new Vector2(220, 44);
             SetLeadingIcon(backGO, "back");
@@ -270,7 +271,7 @@ namespace Inkubator.Editor
             name.color = Theme.TextPrimary; name.raycastTarget = false; name.horizontalOverflow = HorizontalWrapMode.Overflow;
             var nmrt = name.rectTransform; nmrt.anchorMin = new Vector2(0, 0); nmrt.anchorMax = new Vector2(1, 1); nmrt.offsetMin = new Vector2(16, 0); nmrt.offsetMax = new Vector2(-160, 0);
 
-            var cnt = UIFactory.Text("ct", tcount + (tcount == 1 ? " tattoo" : " tattoos"), row.transform, 13, TextAnchor.MiddleRight);
+            var cnt = UIFactory.Text("ct", (tcount == 1 ? L10n.T("{0} tattoo", tcount) : L10n.T("{0} tattoos", tcount)), row.transform, 13, TextAnchor.MiddleRight);
             cnt.color = Theme.TextMuted; cnt.raycastTarget = false;
             var ctrt = cnt.rectTransform; ctrt.anchorMin = new Vector2(1, 0.5f); ctrt.anchorMax = new Vector2(1, 0.5f); ctrt.pivot = new Vector2(1, 0.5f);
             ctrt.sizeDelta = new Vector2(100, rowH); ctrt.anchoredPosition = new Vector2(-52, 0);
@@ -280,8 +281,8 @@ namespace Inkubator.Editor
             drt.anchorMin = new Vector2(1, 0.5f); drt.anchorMax = new Vector2(1, 0.5f); drt.pivot = new Vector2(1, 0.5f);
             drt.sizeDelta = new Vector2(30, 30); drt.anchoredPosition = new Vector2(-12, 0);
             delBtn.onClick.AddListener((UnityAction)(() => Components.ConfirmDialog(_canvasGO.transform,
-                "Delete pack?", "Delete '" + display + "' and its " + tcount + " tattoo(s)? This permanently removes the pack folder and cannot be undone.",
-                "Delete pack", () => { ProjectStore.Delete(f); ShowProjectSelect(); })));
+                L10n.T("Delete pack?"), L10n.T("Delete '{0}' and its {1} tattoo(s)? This permanently removes the pack folder and cannot be undone.", display, tcount),
+                L10n.T("Delete pack"), () => { ProjectStore.Delete(f); ShowProjectSelect(); })));
         }
 
         private static void CreateProjectFlow()
@@ -296,7 +297,7 @@ namespace Inkubator.Editor
         private static void OpenProject(string folder)
         {
             _project = ProjectStore.Load(folder);
-            if (_project == null) { SetStatus("Failed to open '" + folder + "'"); return; }
+            if (_project == null) { SetStatus(L10n.T("Failed to open '{0}'", folder)); return; }
             _selectedTattoo = null; _selected = null; _undo.Clear(); _redo.Clear();
             ShowEditor();
         }
@@ -331,18 +332,18 @@ namespace Inkubator.Editor
                 ProjectStore.Save(_project);
             }));
             AddLE(packInput.gameObject, 34, 200);
-            MakeBarButton(top.transform, "Switch pack", Btn, () => { ProjectStore.Save(_project); ShowProjectSelect(); }, 132, "switchpack");
+            MakeBarButton(top.transform, L10n.T("Switch pack"), Btn, () => { ProjectStore.Save(_project); ShowProjectSelect(); }, 132, "switchpack");
             BarDivider(top.transform);
             // History.
-            MakeBarButton(top.transform, "Save", Btn, () => { ProjectStore.Save(_project); SetStatus("Saved.", Severity.Success); }, 92, "save");
-            var undoBtn = MakeBarButton(top.transform, "Undo", Btn, Undo, 46, "undo", true);
-            var redoBtn = MakeBarButton(top.transform, "Redo", Btn, Redo, 46, "redo", true);
+            MakeBarButton(top.transform, L10n.T("Save"), Btn, () => { ProjectStore.Save(_project); SetStatus(L10n.T("Saved."), Severity.Success); }, 92, "save");
+            var undoBtn = MakeBarButton(top.transform, L10n.T("Undo"), Btn, Undo, 46, "undo", true);
+            var redoBtn = MakeBarButton(top.transform, L10n.T("Redo"), Btn, Redo, 46, "redo", true);
             undoBtn.interactable = _undo.Count > 0;   // visible disabled state when there is nothing to undo/redo
             redoBtn.interactable = _redo.Count > 0;
             BarSpacer(top.transform);
             // Output: Export is the one primary action.
-            MakeBarButton(top.transform, "Export", Accent, () => { ProjectStore.Save(_project); _lastExport = null; ShowReviewExport(); }, 124, "export");
-            MakeBarButton(top.transform, "Back to hub", Btn, () => { ProjectStore.Save(_project); Close(); _ctx?.ReturnToHub(); }, 132, "back");
+            MakeBarButton(top.transform, L10n.T("Export"), Accent, () => { ProjectStore.Save(_project); _lastExport = null; ShowReviewExport(); }, 124, "export");
+            MakeBarButton(top.transform, L10n.T("Back to hub"), Btn, () => { ProjectStore.Save(_project); Close(); _ctx?.ReturnToHub(); }, 132, "back");
 
             // Left rail - navigation only: body-part tabs (top) + the tattoo list (rest).
             var left = UIFactory.Panel("Left", _screen.transform, Panel);
@@ -400,10 +401,10 @@ namespace Inkubator.Editor
             var ah = rowA.AddComponent<HorizontalLayoutGroup>();
             ah.spacing = 6; ah.childAlignment = TextAnchor.MiddleCenter; ah.childForceExpandWidth = false; ah.childForceExpandHeight = false;
             ah.padding = new RectOffset(8, 8, 4, 4);
-            StageBtn(rowA.transform, "turn left", () => Preview.RotateAvatar(-25f), 46, "turn_l");
-            StageBtn(rowA.transform, "turn right", () => Preview.RotateAvatar(25f), 46, "turn_r");
-            StageBtn(rowA.transform, "zoom out", () => { Preview.ZoomCamera(-1f); UpdateZoomLabel(); }, 46, "zoom_out");
-            StageBtn(rowA.transform, "zoom in", () => { Preview.ZoomCamera(1f); UpdateZoomLabel(); }, 46, "zoom_in");
+            StageBtn(rowA.transform, L10n.T("turn left"), () => Preview.RotateAvatar(-25f), 46, "turn_l");
+            StageBtn(rowA.transform, L10n.T("turn right"), () => Preview.RotateAvatar(25f), 46, "turn_r");
+            StageBtn(rowA.transform, L10n.T("zoom out"), () => { Preview.ZoomCamera(-1f); UpdateZoomLabel(); }, 46, "zoom_out");
+            StageBtn(rowA.transform, L10n.T("zoom in"), () => { Preview.ZoomCamera(1f); UpdateZoomLabel(); }, 46, "zoom_in");
             _zoomLabel = UIFactory.Text("zoom", Preview.ZoomPercent + "%", rowA.transform, 13, TextAnchor.MiddleCenter, FontStyle.Bold);
             _zoomLabel.color = Theme.TextMuted; AddLE(_zoomLabel.gameObject, 30, 54);
 
@@ -429,30 +430,30 @@ namespace Inkubator.Editor
         private static void ClothesChip(Transform parent)
         {
             bool on = Preview.IsClothingStripped;
-            var (go, btn, txt) = UIFactory.ButtonWithLabel("clchip", on ? "Show clothes" : "Hide clothes", parent, on ? Accent : Btn, 130, 34);
+            var (go, btn, txt) = UIFactory.ButtonWithLabel("clchip", on ? L10n.T("Show clothes") : L10n.T("Hide clothes"), parent, on ? Accent : Btn, 130, 34);
             AddLE(go, 34, 130);
             btn.onClick.AddListener((UnityAction)(() =>
             {
                 bool s = Preview.SetStripClothing(!Preview.IsClothingStripped);
-                txt.text = s ? "Show clothes" : "Hide clothes";
+                txt.text = s ? L10n.T("Show clothes") : L10n.T("Hide clothes");
                 var im = btn.targetGraphic as Image; if (im != null) { im.color = s ? Accent : Btn; Interactions.ApplyStates(btn); }
                 PreviewAll();
-                SetStatus(s ? "Clothes hidden - body tattoos now visible." : "Clothes shown.");
+                SetStatus(s ? L10n.T("Clothes hidden - body tattoos now visible.") : L10n.T("Clothes shown."));
             }));
         }
 
         private static void UnderwearChip(Transform parent)
         {
             bool on = Preview.IsUnderwearStripped;
-            var (go, btn, txt) = UIFactory.ButtonWithLabel("uwchip", on ? "Show underwear" : "Hide underwear", parent, on ? Accent : Btn, 140, 34);
+            var (go, btn, txt) = UIFactory.ButtonWithLabel("uwchip", on ? L10n.T("Show underwear") : L10n.T("Hide underwear"), parent, on ? Accent : Btn, 140, 34);
             AddLE(go, 34, 140);
             btn.onClick.AddListener((UnityAction)(() =>
             {
                 bool s = Preview.SetStripUnderwear(!Preview.IsUnderwearStripped);
-                txt.text = s ? "Show underwear" : "Hide underwear";
+                txt.text = s ? L10n.T("Show underwear") : L10n.T("Hide underwear");
                 var im = btn.targetGraphic as Image; if (im != null) { im.color = s ? Accent : Btn; Interactions.ApplyStates(btn); }
                 PreviewAll();
-                SetStatus(s ? "Underwear hidden." : "Underwear shown.");
+                SetStatus(s ? L10n.T("Underwear hidden.") : L10n.T("Underwear shown."));
             }));
         }
 
@@ -478,7 +479,7 @@ namespace Inkubator.Editor
             _sizeVal = _rotVal = _opVal = null; _scaleSlider = _rotSlider = _opSlider = null;
 
             int active = _rightTab == RightTab.Inspector ? 0 : 1;
-            var seg = Components.Segmented(_rightPanel.transform, new[] { "Inspector", "Import" }, active,
+            var seg = Components.Segmented(_rightPanel.transform, new[] { L10n.T("Inspector"), L10n.T("Import") }, active,
                 i => { _rightTab = i == 0 ? RightTab.Inspector : RightTab.Import; RefreshRightPanel(); }, out _, false, 6f);
             var segRT = seg.GetComponent<RectTransform>();
             segRT.anchorMin = new Vector2(0, 1); segRT.anchorMax = new Vector2(1, 1); segRT.pivot = new Vector2(0.5f, 1);
@@ -498,7 +499,7 @@ namespace Inkubator.Editor
 
         private static void BuildTabs(Transform parent)
         {
-            var hdr = TopLabel(parent, "TabsH", "Body part", -14, 22, 16, FontStyle.Bold);
+            var hdr = TopLabel(parent, "TabsH", L10n.T("Body part"), -14, 22, 16, FontStyle.Bold);
 
             float y = -44;
             foreach (Placement p in Placements.All)
@@ -516,9 +517,9 @@ namespace Inkubator.Editor
 
         private static void BuildTattooList(Transform parent)
         {
-            TopLabel(parent, "TLH", "Tattoos - " + Label(_tab), -14, 22, 15, FontStyle.Bold);
+            TopLabel(parent, "TLH", L10n.T("Tattoos - {0}", Label(_tab)), -14, 22, 15, FontStyle.Bold);
 
-            var (addGO, addBtn, _) = UIFactory.ButtonWithLabel("AddTat", "Add tattoo", parent, Accent, 0, 32);
+            var (addGO, addBtn, _) = UIFactory.ButtonWithLabel("AddTat", L10n.T("Add tattoo"), parent, Accent, 0, 32);
             var art = addGO.GetComponent<RectTransform>();
             art.anchorMin = new Vector2(0, 1); art.anchorMax = new Vector2(1, 1); art.pivot = new Vector2(0.5f, 1);
             art.offsetMin = new Vector2(Gutter, -80); art.offsetMax = new Vector2(-Gutter, -44);   // offsets only (sizeDelta.x would wipe the inset)
@@ -554,7 +555,7 @@ namespace Inkubator.Editor
             if (tattoos.Count == 0)
             {
                 crt.sizeDelta = new Vector2(0, 60);
-                var none = UIFactory.Text("None", "No tattoos on this body part yet.\nClick '+ Add tattoo' or an import below.", content.transform, 12, TextAnchor.UpperCenter);
+                var none = UIFactory.Text("None", L10n.T("No tattoos on this body part yet.\nClick '+ Add tattoo' or an import below."), content.transform, 12, TextAnchor.UpperCenter);
                 none.color = new Color(0.6f, 0.6f, 0.65f);
                 var nrt = none.rectTransform; nrt.anchorMin = new Vector2(0, 1); nrt.anchorMax = new Vector2(1, 1);
                 nrt.pivot = new Vector2(0.5f, 1); nrt.anchoredPosition = new Vector2(0, -8); nrt.sizeDelta = new Vector2(-4, 48);
@@ -598,13 +599,13 @@ namespace Inkubator.Editor
             drt.anchorMin = new Vector2(1, 0.5f); drt.anchorMax = new Vector2(1, 0.5f); drt.pivot = new Vector2(1, 0.5f);
             drt.sizeDelta = new Vector2(30, 30); drt.anchoredPosition = new Vector2(-8, 0);
             delBtn.onClick.AddListener((UnityAction)(() => Components.ConfirmDialog(_canvasGO.transform,
-                "Delete tattoo?", "Delete '" + tat.Name + "' and its " + tat.Decals.Count + " image(s)? You can still undo with Ctrl+Z.",
-                "Delete tattoo", () => RemoveTattoo(tat))));
+                L10n.T("Delete tattoo?"), L10n.T("Delete '{0}' and its {1} image(s)? You can still undo with Ctrl+Z.", tat.Name, tat.Decals.Count),
+                L10n.T("Delete tattoo"), () => RemoveTattoo(tat))));
             float rightInset = 8 + 30 + 8;   // gap + trash + gap
 
             // image count (how many images compose this tattoo) - sits just left of the delete control
             int n = tat.Decals.Count;
-            var cnt = UIFactory.Text("cnt", n + (n == 1 ? " img" : " imgs"), row.transform, 11, TextAnchor.MiddleRight);
+            var cnt = UIFactory.Text("cnt", (n == 1 ? L10n.T("{0} img", n) : L10n.T("{0} imgs", n)), row.transform, 11, TextAnchor.MiddleRight);
             cnt.color = Theme.TextMuted; cnt.raycastTarget = false;
             var crt2 = cnt.rectTransform;
             crt2.anchorMin = new Vector2(1, 0.5f); crt2.anchorMax = new Vector2(1, 0.5f); crt2.pivot = new Vector2(1, 0.5f);
@@ -672,42 +673,42 @@ namespace Inkubator.Editor
 
             if (_selected == null)
             {
-                var t = UIFactory.Text("insEmpty", "No decal selected.\n\nPick an image from the Import tab, or click a decal on the canvas to edit it.", parent, 13, TextAnchor.UpperCenter);
+                var t = UIFactory.Text("insEmpty", L10n.T("No decal selected.\n\nPick an image from the Import tab, or click a decal on the canvas to edit it."), parent, 13, TextAnchor.UpperCenter);
                 t.color = Theme.TextMuted; t.raycastTarget = false;
                 var trt = t.rectTransform; trt.anchorMin = new Vector2(0, 1); trt.anchorMax = new Vector2(1, 1); trt.pivot = new Vector2(0.5f, 1);
                 trt.offsetMin = new Vector2(Gutter, -160); trt.offsetMax = new Vector2(-Gutter, -28);
                 return;
             }
 
-            TopLabel(parent, "InsH", "Decal", -14, 24, 16, FontStyle.Bold);
+            TopLabel(parent, "InsH", L10n.T("Decal"), -14, 24, 16, FontStyle.Bold);
             float y = -56f;
-            _scaleSlider = SliderRow(parent, "Size", MinScale, MaxScale, CanvasScaleOf(_selected),
+            _scaleSlider = SliderRow(parent, L10n.T("Size"), MinScale, MaxScale, CanvasScaleOf(_selected),
                 v => AdjustLive(d => d.Scale = AtlasScale(Mathf.Clamp(v, MinScale, MaxScale))), out _sizeVal,
                 () => AdjustReset(d => d.Scale = AtlasScale(DefaultScale)), ref y);
-            _rotSlider = SliderRow(parent, "Rotate", 0f, 360f, Mathf.Repeat(_selected.RotationDeg, 360f),
+            _rotSlider = SliderRow(parent, L10n.T("Rotate"), 0f, 360f, Mathf.Repeat(_selected.RotationDeg, 360f),
                 v => AdjustLive(d => d.RotationDeg = v), out _rotVal, () => AdjustReset(d => d.RotationDeg = 0f), ref y);
-            _opSlider = SliderRow(parent, "Opacity", 0f, 1f, Mathf.Clamp01(_selected.Opacity),
+            _opSlider = SliderRow(parent, L10n.T("Opacity"), 0f, 1f, Mathf.Clamp01(_selected.Opacity),
                 v => AdjustLive(d => d.Opacity = Mathf.Clamp01(v)), out _opVal, () => AdjustReset(d => d.Opacity = 1f), ref y);
             UpdateControlValues();
 
-            var flipLab = UIFactory.Text("FlipL", "Flip", parent, 13, TextAnchor.MiddleLeft);
+            var flipLab = UIFactory.Text("FlipL", L10n.T("Flip"), parent, 13, TextAnchor.MiddleLeft);
             flipLab.color = Theme.TextPrimary; flipLab.raycastTarget = false;
             var flrt = flipLab.rectTransform; flrt.anchorMin = new Vector2(0, 1); flrt.anchorMax = new Vector2(0, 1); flrt.pivot = new Vector2(0, 1);
             flrt.anchoredPosition = new Vector2(Gutter, y); flrt.sizeDelta = new Vector2(80, 20);
             y -= 24f;
-            var (fhGO, fhBtn, _) = UIFactory.ButtonWithLabel("FlipH", "Flip H", parent, _selected.FlipX ? Accent : Btn, 0, 32);
+            var (fhGO, fhBtn, _) = UIFactory.ButtonWithLabel("FlipH", L10n.T("Flip H"), parent, _selected.FlipX ? Accent : Btn, 0, 32);
             var fhrt = fhGO.GetComponent<RectTransform>(); fhrt.anchorMin = new Vector2(0, 1); fhrt.anchorMax = new Vector2(0.5f, 1); fhrt.pivot = new Vector2(0.5f, 1);
             fhrt.offsetMin = new Vector2(Gutter, y - 32); fhrt.offsetMax = new Vector2(-6, y);   // offsets define inset + height (no sizeDelta - it would wipe the inset)
             SetLeadingIcon(fhGO, "flip_h");
             fhBtn.onClick.AddListener((UnityAction)(() => AdjustReset(d => d.FlipX = !d.FlipX)));
-            var (fvGO, fvBtn, _2) = UIFactory.ButtonWithLabel("FlipV", "Flip V", parent, _selected.FlipY ? Accent : Btn, 0, 32);
+            var (fvGO, fvBtn, _2) = UIFactory.ButtonWithLabel("FlipV", L10n.T("Flip V"), parent, _selected.FlipY ? Accent : Btn, 0, 32);
             var fvrt = fvGO.GetComponent<RectTransform>(); fvrt.anchorMin = new Vector2(0.5f, 1); fvrt.anchorMax = new Vector2(1, 1); fvrt.pivot = new Vector2(0.5f, 1);
             fvrt.offsetMin = new Vector2(6, y - 32); fvrt.offsetMax = new Vector2(-Gutter, y);
             SetLeadingIcon(fvGO, "flip_v");
             fvBtn.onClick.AddListener((UnityAction)(() => AdjustReset(d => d.FlipY = !d.FlipY)));
             y -= 48f;
 
-            var (delGO, delBtn, _3) = UIFactory.ButtonWithLabel("Del", "Delete decal", parent, Theme.Danger, 0, 38);
+            var (delGO, delBtn, _3) = UIFactory.ButtonWithLabel("Del", L10n.T("Delete decal"), parent, Theme.Danger, 0, 38);
             var drt = delGO.GetComponent<RectTransform>();
             drt.anchorMin = new Vector2(0, 1); drt.anchorMax = new Vector2(1, 1); drt.pivot = new Vector2(0.5f, 1);
             drt.offsetMin = new Vector2(Gutter, y - 38); drt.offsetMax = new Vector2(-Gutter, y);
@@ -727,7 +728,7 @@ namespace Inkubator.Editor
             var vrt = valueText.rectTransform; vrt.anchorMin = new Vector2(1, 1); vrt.anchorMax = new Vector2(1, 1); vrt.pivot = new Vector2(1, 1);
             vrt.anchoredPosition = new Vector2(-(Gutter + 60), y); vrt.sizeDelta = new Vector2(110, 20);
 
-            var (rGO, rBtn, rTxt) = UIFactory.ButtonWithLabel("R_" + label, "Reset", parent, Btn, 52, 20);
+            var (rGO, rBtn, rTxt) = UIFactory.ButtonWithLabel("R_" + label, L10n.T("Reset"), parent, Btn, 52, 20);
             if (rTxt != null) rTxt.fontSize = 11;
             var rrt = rGO.GetComponent<RectTransform>(); rrt.anchorMin = new Vector2(1, 1); rrt.anchorMax = new Vector2(1, 1); rrt.pivot = new Vector2(1, 1);
             rrt.anchoredPosition = new Vector2(-Gutter, y); rrt.sizeDelta = new Vector2(52, 20);
@@ -750,7 +751,7 @@ namespace Inkubator.Editor
             _suppressSlider = true;   // setting slider.value programmatically must not re-fire the edit callbacks
             if (_sizeVal != null) _sizeVal.text = CanvasScaleOf(_selected).ToString("0.000");   // matches the slider
             if (_scaleSlider != null) _scaleSlider.value = CanvasScaleOf(_selected);
-            if (_rotVal != null) _rotVal.text = Mathf.RoundToInt(Mathf.Repeat(_selected.RotationDeg, 360f)) + " deg";
+            if (_rotVal != null) _rotVal.text = L10n.T("{0} deg", Mathf.RoundToInt(Mathf.Repeat(_selected.RotationDeg, 360f)));
             if (_rotSlider != null) _rotSlider.value = Mathf.Repeat(_selected.RotationDeg, 360f);
             if (_opVal != null) _opVal.text = Mathf.RoundToInt(_selected.Opacity * 100f) + " %";
             if (_opSlider != null) _opSlider.value = Mathf.Clamp01(_selected.Opacity);
@@ -797,7 +798,7 @@ namespace Inkubator.Editor
 
             // Move / Rotate / Scale tool switcher, docked above the canvas (replaces the old "Tool: ..." text line).
             var toolIcons = new[] { ToolIcons.Get("tool_move"), ToolIcons.Get("tool_rotate"), ToolIcons.Get("tool_scale") };
-            var toolSeg = Components.Segmented(holder.transform, new[] { "Move", "Rotate", "Scale" }, (int)_tool, i => SetTool((Tool)i), out _toolSegButtons, false, 4f, toolIcons);
+            var toolSeg = Components.Segmented(holder.transform, new[] { L10n.T("Move"), L10n.T("Rotate"), L10n.T("Scale") }, (int)_tool, i => SetTool((Tool)i), out _toolSegButtons, false, 4f, toolIcons);
             var tsRT = toolSeg.GetComponent<RectTransform>();
             tsRT.anchorMin = new Vector2(0.5f, 1f); tsRT.anchorMax = new Vector2(0.5f, 1f); tsRT.pivot = new Vector2(0.5f, 1f);
             tsRT.sizeDelta = new Vector2(168, 32); tsRT.anchoredPosition = new Vector2(0, -6);
@@ -806,7 +807,7 @@ namespace Inkubator.Editor
             // placement says; "Full body" opens the whole skin so anywhere else - back, belly, forearms, hands,
             // the back of the head - is reachable too. Only the view changes; the placement still decides how the
             // tattoo is exported.
-            var frameSeg = Components.Segmented(holder.transform, new[] { "Part", "Full body" }, _fullBody ? 1 : 0,
+            var frameSeg = Components.Segmented(holder.transform, new[] { L10n.T("Part"), L10n.T("Full body") }, _fullBody ? 1 : 0,
                 i => SetCanvasFrame(i == 1), out _frameSegButtons, false, 4f);
             var fsRT = frameSeg.GetComponent<RectTransform>();
             fsRT.anchorMin = new Vector2(0.5f, 0f); fsRT.anchorMax = new Vector2(0.5f, 0f); fsRT.pivot = new Vector2(0.5f, 1f);
@@ -825,8 +826,8 @@ namespace Inkubator.Editor
                 bi.color = new Color(1, 1, 1, _fullBody ? 0.22f : 0.35f);
                 bi.raycastTarget = false;
             }
-            string capText = _selectedTattoo != null ? ("Editing: " + _selectedTattoo.Name) : (Label(_tab) + " - select or add a tattoo");
-            string capHint = _fullBody ? "  (whole skin - place anywhere)" : "  (faint = inked region)";
+            string capText = _selectedTattoo != null ? L10n.T("Editing: {0}", _selectedTattoo.Name) : L10n.T("{0} - select or add a tattoo", Label(_tab));
+            string capHint = _fullBody ? L10n.T("  (whole skin - place anywhere)") : L10n.T("  (faint = inked region)");
             var cap = UIFactory.Text("Cap", capText + capHint, _uvArea, 13, TextAnchor.UpperCenter);
             cap.color = new Color(1, 1, 1, 0.45f);
             cap.rectTransform.anchorMin = new Vector2(0, 1); cap.rectTransform.anchorMax = new Vector2(1, 1); cap.rectTransform.pivot = new Vector2(0.5f, 1);
@@ -857,8 +858,8 @@ namespace Inkubator.Editor
             _fullBody = fullBody;
             ShowEditor();   // reframes the canvas, the backdrop, the decal sprites and the size control together
             SetStatus(fullBody
-                ? "Full body - place this tattoo anywhere on the skin."
-                : "Framed on " + Label(_tab).ToLowerInvariant() + " - switch to Full body to reach the rest.");
+                ? L10n.T("Full body - place this tattoo anywhere on the skin.")
+                : L10n.T("Framed on {0} - switch to Full body to reach the rest.", Label(_tab).ToLowerInvariant()));
         }
 
         // The part's measured island, widened to also contain every decal already placed for that part. Projects
@@ -934,19 +935,19 @@ namespace Inkubator.Editor
 
         private static void BuildImportList(Transform parent)
         {
-            TopLabel(parent, "IH", "Import PNGs", -14, 22, 16, FontStyle.Bold);
-            var sub = UIFactory.Text("IHsub", "Put PNGs in the Import folder, then click one to place it.", parent, 11, TextAnchor.UpperLeft);
+            TopLabel(parent, "IH", L10n.T("Import PNGs"), -14, 22, 16, FontStyle.Bold);
+            var sub = UIFactory.Text("IHsub", L10n.T("Put PNGs in the Import folder, then click one to place it."), parent, 11, TextAnchor.UpperLeft);
             sub.color = Theme.TextMuted; sub.raycastTarget = false;
             sub.rectTransform.anchorMin = new Vector2(0, 1); sub.rectTransform.anchorMax = new Vector2(1, 1); sub.rectTransform.pivot = new Vector2(0.5f, 1);
             sub.rectTransform.offsetMin = new Vector2(Gutter, -78); sub.rectTransform.offsetMax = new Vector2(-Gutter, -40);
 
-            var (openGO, openBtn, _) = UIFactory.ButtonWithLabel("OpenImp", "Open import folder", parent, Accent, 0, 40);
+            var (openGO, openBtn, _) = UIFactory.ButtonWithLabel("OpenImp", L10n.T("Open import folder"), parent, Accent, 0, 40);
             var ort = openGO.GetComponent<RectTransform>(); ort.anchorMin = new Vector2(0, 1); ort.anchorMax = new Vector2(1, 1); ort.pivot = new Vector2(0.5f, 1);
             ort.offsetMin = new Vector2(Gutter, -124); ort.offsetMax = new Vector2(-Gutter, -84);   // offsets only (sizeDelta.x would wipe the inset)
             SetLeadingIcon(openGO, "folder");
             openBtn.onClick.AddListener((UnityAction)(() => OpenFolder(Paths.Import)));
 
-            var (refreshGO, refreshBtn, _) = UIFactory.ButtonWithLabel("Refresh", "Refresh list", parent, Btn, 0, 34);
+            var (refreshGO, refreshBtn, _) = UIFactory.ButtonWithLabel("Refresh", L10n.T("Refresh list"), parent, Btn, 0, 34);
             var rrt = refreshGO.GetComponent<RectTransform>(); rrt.anchorMin = new Vector2(0, 1); rrt.anchorMax = new Vector2(1, 1); rrt.pivot = new Vector2(0.5f, 1);
             rrt.offsetMin = new Vector2(Gutter, -164); rrt.offsetMax = new Vector2(-Gutter, -130);   // offsets only (sizeDelta.x would wipe the inset)
             SetLeadingIcon(refreshGO, "refresh");
@@ -975,7 +976,7 @@ namespace Inkubator.Editor
             string[] files = ImageLoader.ListImportImages();
             if (files.Length == 0)
             {
-                var none = UIFactory.Text("None", "(no images)", content.transform, 13, TextAnchor.UpperCenter);
+                var none = UIFactory.Text("None", L10n.T("(no images)"), content.transform, 13, TextAnchor.UpperCenter);
                 none.color = new Color(0.6f, 0.6f, 0.65f);
                 none.rectTransform.anchorMin = new Vector2(0, 1); none.rectTransform.anchorMax = new Vector2(1, 1);
                 none.rectTransform.pivot = new Vector2(0.5f, 1); none.rectTransform.anchoredPosition = new Vector2(0, -10); none.rectTransform.sizeDelta = new Vector2(0, 24);
@@ -1035,7 +1036,7 @@ namespace Inkubator.Editor
             if (createdNew) _selectedTattoo = CreateTattoo(_tab, Path.GetFileNameWithoutExtension(absPath));
 
             string rel = ProjectStore.ImportSource(_project, absPath);
-            if (rel == null) { SetStatus("Import failed."); return; }
+            if (rel == null) { SetStatus(L10n.T("Import failed.")); return; }
             // Start on the body part the tattoo belongs to. U/V are atlas coordinates and the parts are small
             // islands in that atlas, so a fixed (0.5, 0.5) would land on none of them.
             Rect region = UvRegions.Region(_selectedTattoo.PlacementEnum);
@@ -1053,7 +1054,7 @@ namespace Inkubator.Editor
             ProjectStore.Save(_project);
             ShowEditor();                       // refresh the tattoo list + canvas (keeps _selectedTattoo / _selected)
             MarkDirty();
-            SetStatus("Added '" + Path.GetFileName(absPath) + "' to tattoo '" + _selectedTattoo.Name + "'. Drag it on the canvas.");
+            SetStatus(L10n.T("Added '{0}' to tattoo '{1}'. Drag it on the canvas.", Path.GetFileName(absPath), _selectedTattoo.Name));
         }
 
         private static void DeleteSelected()
@@ -1076,7 +1077,7 @@ namespace Inkubator.Editor
             ProjectStore.Save(_project);
             RefreshPlacementPreview(_tab);
             ShowEditor();   // rebuild the tattoo list + canvas so the change shows immediately
-            SetStatus(removedTattoo ? "Tattoo removed (last decal deleted)." : "Decal deleted.");
+            SetStatus(removedTattoo ? L10n.T("Tattoo removed (last decal deleted).") : L10n.T("Decal deleted."));
         }
 
         private static void DeleteSelectedTattoo() { if (_selectedTattoo != null) RemoveTattoo(_selectedTattoo); }
@@ -1090,7 +1091,7 @@ namespace Inkubator.Editor
             ProjectStore.Save(_project);
             RefreshPlacementPreview(tat.PlacementEnum);
             ShowEditor();
-            SetStatus("Tattoo '" + tat.Name + "' deleted.  (Ctrl+Z to undo)");
+            SetStatus(L10n.T("Tattoo '{0}' deleted.  (Ctrl+Z to undo)", tat.Name));
         }
 
         private static bool IsTypingInField()
@@ -1129,16 +1130,16 @@ namespace Inkubator.Editor
 
         private static void Undo()
         {
-            if (_undo.Count == 0) { SetStatus("Nothing to undo."); return; }
+            if (_undo.Count == 0) { SetStatus(L10n.T("Nothing to undo.")); return; }
             _redo.Push(Newtonsoft.Json.JsonConvert.SerializeObject(_project));
-            RestoreFrom(_undo.Pop(), "Undo.");
+            RestoreFrom(_undo.Pop(), L10n.T("Undo."));
         }
 
         private static void Redo()
         {
-            if (_redo.Count == 0) { SetStatus("Nothing to redo."); return; }
+            if (_redo.Count == 0) { SetStatus(L10n.T("Nothing to redo.")); return; }
             _undo.Push(Newtonsoft.Json.JsonConvert.SerializeObject(_project));
-            RestoreFrom(_redo.Pop(), "Redo.");
+            RestoreFrom(_redo.Pop(), L10n.T("Redo."));
         }
 
         private static void RestoreFrom(string json, string status)
@@ -1190,8 +1191,8 @@ namespace Inkubator.Editor
         {
             ProjectStore.Save(_project);
             ExportResult r = Exporter.Export(_project);
-            if (r.Ok) SetStatus("Exported '" + _project.Name + "' (" + r.TattoosWritten + " tattoo(s)). Use 'Open export folder'.");
-            else SetStatus("Export failed: " + (r.Warnings.Count > 0 ? r.Warnings[0] : "unknown"));
+            if (r.Ok) SetStatus(L10n.T("Exported '{0}' ({1} tattoo(s)). Use 'Open export folder'.", _project.Name, r.TattoosWritten));
+            else SetStatus(L10n.T("Export failed: {0}", r.Warnings.Count > 0 ? r.Warnings[0] : L10n.T("unknown")));
         }
 
         // --- screen: review & export (the pre-export step: edit all metadata + see a full overview + export with feedback) ---
@@ -1209,7 +1210,7 @@ namespace Inkubator.Editor
 
             _screen = UIFactory.Panel("ReviewExport", _canvasGO.transform, ReviewBg, fullAnchor: true);
 
-            var title = UIFactory.Text("Title", "Pack details & export  -  " + _project.Name, _screen.transform, 26, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var title = UIFactory.Text("Title", L10n.T("Pack details & export  -  {0}", _project.Name), _screen.transform, 26, TextAnchor.MiddleCenter, FontStyle.Bold);
             Place(title.gameObject, 0f, 0.91f, 1f, 1f);
 
             // Left: pack metadata form. Right-top: tattoo overview table. Right-bottom: pre-flight + export + result.
@@ -1225,11 +1226,11 @@ namespace Inkubator.Editor
             Place(rbot, 0.42f, 0.115f, 0.98f, 0.50f);
             BuildExportPanel(rbot.transform);
 
-            var (backGO, backBtn, _) = UIFactory.ButtonWithLabel("BackEd", "Back to editor", _screen.transform, Btn, 220, 46);
+            var (backGO, backBtn, _) = UIFactory.ButtonWithLabel("BackEd", L10n.T("Back to editor"), _screen.transform, Btn, 220, 46);
             Place(backGO, 0.03f, 0.03f, 0.17f, 0.085f);
             backBtn.onClick.AddListener((UnityAction)(() => ShowEditor()));
 
-            var (hubGO, hubBtn, _) = UIFactory.ButtonWithLabel("BackHub2", "Back to hub", _screen.transform, Btn, 200, 46);
+            var (hubGO, hubBtn, _) = UIFactory.ButtonWithLabel("BackHub2", L10n.T("Back to hub"), _screen.transform, Btn, 200, 46);
             Place(hubGO, 0.185f, 0.03f, 0.31f, 0.085f);
             hubBtn.onClick.AddListener((UnityAction)(() => { ProjectStore.Save(_project); Close(); _ctx?.ReturnToHub(); }));
 
@@ -1242,7 +1243,7 @@ namespace Inkubator.Editor
 
         private static void BuildPackForm(Transform parent)
         {
-            TopLabel(parent, "PFH", "Pack details", -14, 22, 16, FontStyle.Bold);
+            TopLabel(parent, "PFH", L10n.T("Pack details"), -14, 22, 16, FontStyle.Bold);
             float y = -52f;
             // Consistent rhythm: label -> input -> (hint) -> next field.
             const float lblStep = 22f;        // label (18) + 4 gap
@@ -1251,7 +1252,7 @@ namespace Inkubator.Editor
             const float hintStep = 34f;       // hint (16) + 18 field gap
 
             // Pack name + hint
-            ReviewLabel(parent, y, "Pack name (the mod name)"); y -= lblStep;
+            ReviewLabel(parent, y, L10n.T("Pack name (the mod name)")); y -= lblStep;
             Text nameHint = null;
             ReviewInput(parent, y, _project.Name, -1, (UnityAction<string>)(s =>
             {
@@ -1262,11 +1263,11 @@ namespace Inkubator.Editor
             nameHint = ReviewHint(parent, y, NameHintText()); y -= hintStep;
 
             // Author
-            ReviewLabel(parent, y, "Author"); y -= lblStep;
+            ReviewLabel(parent, y, L10n.T("Author")); y -= lblStep;
             ReviewInput(parent, y, _project.Author, -1, (UnityAction<string>)(s => { _project.Author = (s ?? "").Trim(); ProjectStore.Save(_project); })); y -= inpStep;
 
             // Version (semantic X.Y.Z) + inline normalized hint
-            ReviewLabel(parent, y, "Version (e.g. 1.0.0)"); y -= lblStep;
+            ReviewLabel(parent, y, L10n.T("Version (e.g. 1.0.0)")); y -= lblStep;
             Text verHint = null;
             ReviewInput(parent, y, _project.ModVersion, 140, (UnityAction<string>)(s =>
             {
@@ -1277,11 +1278,11 @@ namespace Inkubator.Editor
             verHint = ReviewHintAt(parent, y - 7, Gutter + 152f, 240f, VersionHintText()); y -= inpStep;
 
             // Website
-            ReviewLabel(parent, y, "Website / source URL (optional)"); y -= lblStep;
+            ReviewLabel(parent, y, L10n.T("Website / source URL (optional)")); y -= lblStep;
             ReviewInput(parent, y, _project.WebsiteUrl, -1, (UnityAction<string>)(s => { _project.WebsiteUrl = (s ?? "").Trim(); ProjectStore.Save(_project); })); y -= inpStep;
 
             // Short description + live counter (on the label line, right-aligned)
-            ReviewLabel(parent, y, "Short description");
+            ReviewLabel(parent, y, L10n.T("Short description"));
             var counter = ReviewHintAt(parent, y, -1f, 80f, DescCount()); y -= lblStep;
             var descInput = ReviewInput(parent, y, _project.Description, -1, (UnityAction<string>)(s =>
             {
@@ -1295,17 +1296,17 @@ namespace Inkubator.Editor
             y -= inpStep;
 
             // License (input-styled dropdown with a chevron)
-            ReviewLabel(parent, y, "License"); y -= lblStep;
+            ReviewLabel(parent, y, L10n.T("License")); y -= lblStep;
             var licLabels = new string[Exporter.LicenseTokens.Length];
-            for (int i = 0; i < licLabels.Length; i++) licLabels[i] = Exporter.LicenseLabel(Exporter.LicenseTokens[i]);
+            for (int i = 0; i < licLabels.Length; i++) licLabels[i] = Exporter.LicenseLabelShown(Exporter.LicenseTokens[i]);
             Text licTxt = null;
-            var (licGO, licLabel) = DropdownButton(parent, Exporter.LicenseLabel(_project.License), (rt) =>
+            var (licGO, licLabel) = DropdownButton(parent, Exporter.LicenseLabelShown(_project.License), (rt) =>
             {
                 int cur = Array.IndexOf(Exporter.LicenseTokens, _project.License); if (cur < 0) cur = 0;
                 OpenDropdown(rt, licLabels, cur, (i) =>
                 {
                     _project.License = Exporter.LicenseTokens[i];
-                    if (licTxt != null) licTxt.text = Exporter.LicenseLabel(_project.License);
+                    if (licTxt != null) licTxt.text = Exporter.LicenseLabelShown(_project.License);
                     ProjectStore.Save(_project);
                 });
             });
@@ -1314,7 +1315,7 @@ namespace Inkubator.Editor
             lrt.offsetMin = new Vector2(Gutter, y - 30); lrt.offsetMax = new Vector2(-Gutter, y); y -= inpStep;
 
             // Icon row: a clickable preview (the main affordance) + a secondary trigger + an immediate size check.
-            ReviewLabel(parent, y, "Icon (Thunderstore cover, 256x256)"); y -= 26f;
+            ReviewLabel(parent, y, L10n.T("Icon (Thunderstore cover, 256x256)")); y -= 26f;
             bool hasIcon = !string.IsNullOrEmpty(_project.IconSource);
             Sprite iconSpr = hasIcon ? LoadSprite(ProjectStore.ResolveRelative(_project, _project.IconSource)) : null;
 
@@ -1338,20 +1339,20 @@ namespace Inkubator.Editor
             }
 
             float ix = Gutter + prev + 14f;
-            var (pickGO, pickBtn, _) = UIFactory.ButtonWithLabel("PickIcon", hasIcon ? "Replace..." : "Choose...", parent, Btn, 150, 30);
+            var (pickGO, pickBtn, _) = UIFactory.ButtonWithLabel("PickIcon", hasIcon ? L10n.T("Replace...") : L10n.T("Choose..."), parent, Btn, 150, 30);
             var pkrt = pickGO.GetComponent<RectTransform>(); pkrt.anchorMin = new Vector2(0, 1); pkrt.anchorMax = new Vector2(0, 1); pkrt.pivot = new Vector2(0, 1); pkrt.anchoredPosition = new Vector2(ix, y); pkrt.sizeDelta = new Vector2(150, 30);
             pickBtn.onClick.AddListener((UnityAction)(() => ChooseIconDialog()));
 
             if (hasIcon)
             {
-                var (rmGO, rmBtn, _) = UIFactory.ButtonWithLabel("RemoveIcon", "Remove", parent, Btn, 110, 30);
+                var (rmGO, rmBtn, _) = UIFactory.ButtonWithLabel("RemoveIcon", L10n.T("Remove"), parent, Btn, 110, 30);
                 var rmrt = rmGO.GetComponent<RectTransform>(); rmrt.anchorMin = new Vector2(0, 1); rmrt.anchorMax = new Vector2(0, 1); rmrt.pivot = new Vector2(0, 1); rmrt.anchoredPosition = new Vector2(ix + 158f, y); rmrt.sizeDelta = new Vector2(110, 30);
                 rmBtn.onClick.AddListener((UnityAction)(() => { _project.IconSource = ""; ProjectStore.Save(_project); _lastExport = null; ShowReviewExport(); }));
 
                 int iw = iconSpr != null && iconSpr.texture != null ? iconSpr.texture.width : 0;
                 int ih = iconSpr != null && iconSpr.texture != null ? iconSpr.texture.height : 0;
                 bool sizeOk = iw == 256 && ih == 256;
-                string chip = iconSpr == null ? "Could not read this image" : (sizeOk ? "256x256" : iw + "x" + ih + " - resized to 256x256 on export");
+                string chip = iconSpr == null ? L10n.T("Could not read this image") : (sizeOk ? "256x256" : L10n.T("{0}x{1} - resized to 256x256 on export", iw, ih));
                 var sz = UIFactory.Text("iconsize", chip, parent, 11, TextAnchor.UpperLeft);
                 sz.color = iconSpr == null ? Theme.DangerText : (sizeOk ? Theme.SuccessText : Hint); sz.raycastTarget = false;
                 var szrt = sz.rectTransform; szrt.anchorMin = new Vector2(0, 1); szrt.anchorMax = new Vector2(1, 1); szrt.pivot = new Vector2(0.5f, 1);
@@ -1359,20 +1360,20 @@ namespace Inkubator.Editor
             }
             else
             {
-                var iconHint = UIFactory.Text("iconhint", "PNG, ideally 256x256. Optional - a placeholder is generated otherwise.", parent, 11, TextAnchor.UpperLeft);
+                var iconHint = UIFactory.Text("iconhint", L10n.T("PNG, ideally 256x256. Optional - a placeholder is generated otherwise."), parent, 11, TextAnchor.UpperLeft);
                 iconHint.color = Hint; iconHint.raycastTarget = false;
                 var ihrt = iconHint.rectTransform; ihrt.anchorMin = new Vector2(0, 1); ihrt.anchorMax = new Vector2(1, 1); ihrt.pivot = new Vector2(0.5f, 1);
                 ihrt.offsetMin = new Vector2(ix, y - 54); ihrt.offsetMax = new Vector2(-Gutter, y - 38);
             }
         }
 
-        private static string NameHintText() => "Exports as: " + Paths.Sanitize(_project.Name) + "   (Thunderstore: " + Exporter.ToThunderstoreName(_project.Name) + ")";
+        private static string NameHintText() => L10n.T("Exports as: {0}   (Thunderstore: {1})", Paths.Sanitize(_project.Name), Exporter.ToThunderstoreName(_project.Name));
         // Only surface the normalized version when coercion actually changes the input (e.g. "1.0" -> "1.0.0"); an
         // already-valid "1.0.0" needs no echo. The jargon about where it's used was noise.
         private static string VersionHintText()
         {
             string norm = Exporter.NormalizeVersion(_project.ModVersion);
-            return string.Equals((_project.ModVersion ?? "").Trim(), norm, StringComparison.Ordinal) ? "" : "becomes " + norm;
+            return string.Equals((_project.ModVersion ?? "").Trim(), norm, StringComparison.Ordinal) ? "" : L10n.T("becomes {0}", norm);
         }
         private static string DescCount() => _project.Description.Trim().Length + " / 250";
 
@@ -1436,17 +1437,17 @@ namespace Inkubator.Editor
         {
             _reviewIdCells.Clear();
             var sorted = AllTattoosInOrder();
-            TopLabel(parent, "TOH", "Tattoos (" + sorted.Count + ") - edit name, body part, price, shop id", -8, 22, 14, FontStyle.Bold);
+            TopLabel(parent, "TOH", L10n.T("Tattoos ({0}) - edit name, body part, price, shop id", sorted.Count), -8, 22, 14, FontStyle.Bold);
 
             // pinned caption row (same gutter + column fractions as the data rows, so columns line up)
             var cap = UIFactory.Panel("cap", parent, Clear); var caprt = cap.GetComponent<RectTransform>();
             caprt.anchorMin = new Vector2(0, 1); caprt.anchorMax = new Vector2(1, 1); caprt.pivot = new Vector2(0.5f, 1); caprt.anchoredPosition = new Vector2(0, -38); caprt.sizeDelta = new Vector2(-2 * Gutter, 18);
             var capImg = cap.GetComponent<Image>(); if (capImg != null) capImg.raycastTarget = false;
-            CaptionCell(cap.transform, 0.045f, 0.40f, "Name (shown in the shop)");
-            CaptionCell(cap.transform, 0.405f, 0.56f, "Body part");
-            CaptionCell(cap.transform, 0.565f, 0.66f, "Price");
-            CaptionCell(cap.transform, 0.665f, 0.88f, "Shop id");
-            CaptionCell(cap.transform, 0.885f, 1.0f, "Imgs");
+            CaptionCell(cap.transform, 0.045f, 0.40f, L10n.T("Name (shown in the shop)"));
+            CaptionCell(cap.transform, 0.405f, 0.56f, L10n.T("Body part"));
+            CaptionCell(cap.transform, 0.565f, 0.66f, L10n.T("Price"));
+            CaptionCell(cap.transform, 0.665f, 0.88f, L10n.T("Shop id"));
+            CaptionCell(cap.transform, 0.885f, 1.0f, L10n.T("Imgs"));
 
             // manual scroll (nested LayoutGroups collapse here; mirror the import grid)
             var scrollGO = new GameObject("TblScroll"); scrollGO.transform.SetParent(parent, false);
@@ -1464,7 +1465,7 @@ namespace Inkubator.Editor
             if (sorted.Count == 0)
             {
                 crt.sizeDelta = new Vector2(0, 60);
-                var none = UIFactory.Text("None", "No tattoos yet - go back and add some.", content.transform, 13, TextAnchor.UpperCenter);
+                var none = UIFactory.Text("None", L10n.T("No tattoos yet - go back and add some."), content.transform, 13, TextAnchor.UpperCenter);
                 none.color = Hint; var nrt = none.rectTransform; nrt.anchorMin = new Vector2(0, 1); nrt.anchorMax = new Vector2(1, 1); nrt.pivot = new Vector2(0.5f, 1); nrt.anchoredPosition = new Vector2(0, -10); nrt.sizeDelta = new Vector2(-8, 40);
                 return;
             }
@@ -1510,7 +1511,7 @@ namespace Inkubator.Editor
             priceIn.onEndEdit.AddListener((UnityAction<string>)(s =>
             {
                 if (TryParsePrice(s, out float f)) { tat.Price = f; ProjectStore.Save(_project); priceIn.text = f.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture); }
-                else { priceIn.text = tat.Price.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture); SetStatus("Price must be a number (e.g. 250).", Severity.Warning); }
+                else { priceIn.text = tat.Price.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture); SetStatus(L10n.T("Price must be a number (e.g. 250)."), Severity.Warning); }
             }));
 
             // shop id (read-only; computed as packname_version_tattooname, refreshed live)
@@ -1525,7 +1526,7 @@ namespace Inkubator.Editor
             _reviewIdCells.Add((tat, idTxt));
 
             // images count (read-only)
-            var cnt = UIFactory.Text("imgs", imgs + (imgs == 1 ? " img" : " imgs"), row.transform, 11, TextAnchor.MiddleCenter);
+            var cnt = UIFactory.Text("imgs", (imgs == 1 ? L10n.T("{0} img", imgs) : L10n.T("{0} imgs", imgs)), row.transform, 11, TextAnchor.MiddleCenter);
             cnt.color = imgs == 0 ? new Color(0.95f, 0.7f, 0.4f) : Hint; cnt.raycastTarget = false;
             SetCell(cnt.gameObject, 0.885f, 1.0f);
         }
@@ -1679,7 +1680,7 @@ namespace Inkubator.Editor
 
         private static void BuildExportPanel(Transform parent)
         {
-            TopLabel(parent, "EPH", "Pre-flight & export", -14, 22, 16, FontStyle.Bold);
+            TopLabel(parent, "EPH", L10n.T("Pre-flight & export"), -14, 22, 16, FontStyle.Bold);
 
             var issues = Exporter.Validate(_project);
             bool hasError = false;
@@ -1691,15 +1692,15 @@ namespace Inkubator.Editor
                              : it.Item1 == Exporter.Severity.Warning ? Severity.Warning : Severity.Info;
                 y = Components.Banner(parent, sev, it.Item2, y, 30f, 8f, Gutter);
             }
-            if (issues.Count == 0) y = Components.Banner(parent, Severity.Success, "Everything looks good - ready to export.", y, 30f, 8f, Gutter);
+            if (issues.Count == 0) y = Components.Banner(parent, Severity.Success, L10n.T("Everything looks good - ready to export."), y, 30f, 8f, Gutter);
 
             y -= 4f;
-            var (expGO, expBtn, expTxt) = UIFactory.ButtonWithLabel("DoExport", hasError ? "Fix errors to export" : "Export mod", parent,
+            var (expGO, expBtn, expTxt) = UIFactory.ButtonWithLabel("DoExport", hasError ? L10n.T("Fix errors to export") : L10n.T("Export mod"), parent,
                 hasError ? new Color(0.18f, 0.19f, 0.23f, 1f) : Accent, 0, 48);
             var ert = expGO.GetComponent<RectTransform>(); ert.anchorMin = new Vector2(0, 1); ert.anchorMax = new Vector2(1, 1); ert.pivot = new Vector2(0.5f, 1);
             ert.offsetMin = new Vector2(Gutter, y - 48); ert.offsetMax = new Vector2(-Gutter, y);   // offsets only (no sizeDelta.x wipe)
             if (!hasError) expBtn.onClick.AddListener((UnityAction)(() => ExportFlow()));
-            else expBtn.onClick.AddListener((UnityAction)(() => SetStatus("Resolve the red items above first.")));
+            else expBtn.onClick.AddListener((UnityAction)(() => SetStatus(L10n.T("Resolve the red items above first."))));
             y -= 60f;
 
             // result card (only after an export)
@@ -1715,12 +1716,12 @@ namespace Inkubator.Editor
             crt.offsetMin = new Vector2(Gutter, 8); crt.offsetMax = new Vector2(-Gutter, yTop);
             var outline = card.AddComponent<Outline>(); outline.effectColor = r.Ok ? Theme.Success : Theme.Danger; outline.effectDistance = new Vector2(2, 2);
 
-            var head = UIFactory.Text("rh", r.Ok ? ("Exported " + r.TattoosWritten + " tattoo(s)") : "Export failed", card.transform, 16, TextAnchor.UpperLeft, FontStyle.Bold);
+            var head = UIFactory.Text("rh", r.Ok ? L10n.T("Exported {0} tattoo(s)", r.TattoosWritten) : L10n.T("Export failed"), card.transform, 16, TextAnchor.UpperLeft, FontStyle.Bold);
             head.color = r.Ok ? Theme.SuccessText : Theme.DangerText;
             var hrt = head.rectTransform; hrt.anchorMin = new Vector2(0, 1); hrt.anchorMax = new Vector2(1, 1); hrt.pivot = new Vector2(0.5f, 1); hrt.anchoredPosition = new Vector2(12, -8); hrt.sizeDelta = new Vector2(-24, 22);
 
             var body = new System.Text.StringBuilder();
-            if (r.Ok) body.AppendLine("Folder: " + r.ExportFolder);
+            if (r.Ok) body.AppendLine(L10n.T("Folder: {0}", r.ExportFolder));
             foreach (var w in r.Warnings) body.AppendLine("- " + w);
             string bodyStr = body.ToString();
 
@@ -1742,10 +1743,10 @@ namespace Inkubator.Editor
 
             if (r.Ok)
             {
-                var (ofGO, ofBtn, _) = UIFactory.ButtonWithLabel("OpenExp", "Open export folder", card.transform, Accent, 200, 34);
+                var (ofGO, ofBtn, _) = UIFactory.ButtonWithLabel("OpenExp", L10n.T("Open export folder"), card.transform, Accent, 200, 34);
                 var ofrt = ofGO.GetComponent<RectTransform>(); ofrt.anchorMin = new Vector2(0, 0); ofrt.anchorMax = new Vector2(0, 0); ofrt.pivot = new Vector2(0, 0); ofrt.anchoredPosition = new Vector2(12, 8); ofrt.sizeDelta = new Vector2(200, 34);
                 ofBtn.onClick.AddListener((UnityAction)(() => OpenFolder(r.ExportFolder)));
-                var (pfGO, pfBtn, _) = UIFactory.ButtonWithLabel("OpenPack", "Open pack folder", card.transform, Btn, 190, 34);
+                var (pfGO, pfBtn, _) = UIFactory.ButtonWithLabel("OpenPack", L10n.T("Open pack folder"), card.transform, Btn, 190, 34);
                 var pfrt = pfGO.GetComponent<RectTransform>(); pfrt.anchorMin = new Vector2(0, 0); pfrt.anchorMax = new Vector2(0, 0); pfrt.pivot = new Vector2(0, 0); pfrt.anchoredPosition = new Vector2(222, 8); pfrt.sizeDelta = new Vector2(190, 34);
                 pfBtn.onClick.AddListener((UnityAction)(() => OpenFolder(r.PackFolder)));
             }
@@ -1755,9 +1756,9 @@ namespace Inkubator.Editor
         {
             ProjectStore.Save(_project);
             var issues = Exporter.Validate(_project);
-            foreach (var it in issues) if (it.Item1 == Exporter.Severity.Error) { _lastExport = null; SetStatus("Fix the errors before exporting."); ShowReviewExport(); return; }
+            foreach (var it in issues) if (it.Item1 == Exporter.Severity.Error) { _lastExport = null; SetStatus(L10n.T("Fix the errors before exporting.")); ShowReviewExport(); return; }
             _lastExport = Exporter.Export(_project);
-            SetStatus(_lastExport.Ok ? ("Exported '" + _project.Name + "' (" + _lastExport.TattoosWritten + " tattoo(s)).") : "Export failed.", _lastExport.Ok ? Severity.Success : Severity.Danger);
+            SetStatus(_lastExport.Ok ? L10n.T("Exported '{0}' ({1} tattoo(s)).", _project.Name, _lastExport.TattoosWritten) : L10n.T("Export failed."), _lastExport.Ok ? Severity.Success : Severity.Danger);
             ShowReviewExport();
         }
 
@@ -1786,7 +1787,7 @@ namespace Inkubator.Editor
             var ol = card.AddComponent<Outline>(); ol.effectColor = Theme.HairlineStrong; ol.effectDistance = new Vector2(1, -1);
 
             // header: title + close X
-            var title = UIFactory.Text("Title", "Choose icon", card.transform, Theme.H3, TextAnchor.UpperLeft, FontStyle.Bold);
+            var title = UIFactory.Text("Title", L10n.T("Choose icon"), card.transform, Theme.H3, TextAnchor.UpperLeft, FontStyle.Bold);
             title.color = Theme.TextPrimary; title.raycastTarget = false;
             var ttrt = title.rectTransform; ttrt.anchorMin = new Vector2(0, 1); ttrt.anchorMax = new Vector2(1, 1); ttrt.pivot = new Vector2(0.5f, 1);
             ttrt.offsetMin = new Vector2(Gutter, -46); ttrt.offsetMax = new Vector2(-Gutter, -14);
@@ -1795,11 +1796,11 @@ namespace Inkubator.Editor
             xBtn.onClick.AddListener((UnityAction)(() => CloseIconModal()));
 
             // footer: open import folder + refresh (also serve the empty state)
-            var (ofGO, ofBtn, _) = UIFactory.ButtonWithLabel("OpenImp", "Open import folder", card.transform, Btn, 210, 36);
+            var (ofGO, ofBtn, _) = UIFactory.ButtonWithLabel("OpenImp", L10n.T("Open import folder"), card.transform, Btn, 210, 36);
             var ofrt = ofGO.GetComponent<RectTransform>(); ofrt.anchorMin = new Vector2(0, 0); ofrt.anchorMax = new Vector2(0, 0); ofrt.pivot = new Vector2(0, 0); ofrt.anchoredPosition = new Vector2(Gutter, 14); ofrt.sizeDelta = new Vector2(210, 36);
             SetLeadingIcon(ofGO, "folder", false);
             ofBtn.onClick.AddListener((UnityAction)(() => OpenFolder(Paths.Import)));
-            var (rfGO, rfBtn, _) = UIFactory.ButtonWithLabel("Refresh", "Refresh", card.transform, Btn, 130, 36);
+            var (rfGO, rfBtn, _) = UIFactory.ButtonWithLabel("Refresh", L10n.T("Refresh"), card.transform, Btn, 130, 36);
             var rfrt = rfGO.GetComponent<RectTransform>(); rfrt.anchorMin = new Vector2(0, 0); rfrt.anchorMax = new Vector2(0, 0); rfrt.pivot = new Vector2(0, 0); rfrt.anchoredPosition = new Vector2(Gutter + 222f, 14); rfrt.sizeDelta = new Vector2(130, 36);
             SetLeadingIcon(rfGO, "refresh", false);
             rfBtn.onClick.AddListener((UnityAction)(() => ChooseIconDialog()));   // reopen = re-scan the folder
@@ -1818,7 +1819,7 @@ namespace Inkubator.Editor
             string[] files = ImageLoader.ListImportImages();
             if (files.Length == 0)
             {
-                var none = UIFactory.Text("None", "No images yet. Click 'Open import folder', drop your PNG there, then 'Refresh'.", content.transform, 14, TextAnchor.UpperCenter);
+                var none = UIFactory.Text("None", L10n.T("No images yet. Click 'Open import folder', drop your PNG there, then 'Refresh'."), content.transform, 14, TextAnchor.UpperCenter);
                 none.color = Hint; none.raycastTarget = false;
                 var nrt = none.rectTransform; nrt.anchorMin = new Vector2(0, 1); nrt.anchorMax = new Vector2(1, 1); nrt.pivot = new Vector2(0.5f, 1); nrt.anchoredPosition = new Vector2(0, -16); nrt.sizeDelta = new Vector2(-8, 48);
             }
@@ -1859,8 +1860,8 @@ namespace Inkubator.Editor
         private static void PickIcon(string absPath)
         {
             string rel = ProjectStore.ImportSource(_project, absPath);
-            if (rel != null) { _project.IconSource = rel; ProjectStore.Save(_project); SetStatus("Icon set from " + Path.GetFileName(absPath) + "."); }
-            else SetStatus("Could not use that image as the icon.");
+            if (rel != null) { _project.IconSource = rel; ProjectStore.Save(_project); SetStatus(L10n.T("Icon set from {0}.", Path.GetFileName(absPath))); }
+            else SetStatus(L10n.T("Could not use that image as the icon."));
             _lastExport = null;   // a metadata edit invalidates the previous export's result card
             CloseIconModal();
             ShowReviewExport();
@@ -2123,12 +2124,12 @@ namespace Inkubator.Editor
                 Directory.CreateDirectory(path);
                 string quoted = "\"" + path + "\"";
                 System.Diagnostics.Process.Start("explorer.exe", quoted);
-                SetStatus("Opened: " + path);
+                SetStatus(L10n.T("Opened: {0}", path));
             }
             catch (Exception e)
             {
                 Core.Log?.Error("[editor] OpenFolder failed for '" + path + "': " + e);
-                SetStatus("Could not open folder (" + e.Message + "): " + path);
+                SetStatus(L10n.T("Could not open folder ({0}): {1}", e.Message, path));
             }
         }
 
@@ -2146,7 +2147,7 @@ namespace Inkubator.Editor
 
         private static TattooEntry CreateTattoo(Placement p, string name)
         {
-            string display = string.IsNullOrWhiteSpace(name) ? (Label(p) + " " + (TattoosFor(p).Count + 1)) : name;
+            string display = string.IsNullOrWhiteSpace(name) ? (LabelEn(p) + " " + (TattoosFor(p).Count + 1)) : name;
             var e = new TattooEntry { Id = UniqueId(display), Name = display, Placement = Placements.Token(p), Visible = true, Price = DefaultTattooPrice };
             _project.Tattoos.Add(e);
             return e;
@@ -2172,6 +2173,12 @@ namespace Inkubator.Editor
         private static List<Decal> CurrentDecals() => _selectedTattoo != null ? _selectedTattoo.Decals : new List<Decal>();
 
         private static string Label(Placement p) => p switch
+        {
+            Placement.Chest => L10n.T("Chest"), Placement.LeftArm => L10n.T("Left arm"), Placement.RightArm => L10n.T("Right arm"), Placement.Face => L10n.T("Face"), _ => p.ToString()
+        };
+
+        // English placement name for stored data (default tattoo name -> id/file name), never translated.
+        private static string LabelEn(Placement p) => p switch
         {
             Placement.Chest => "Chest", Placement.LeftArm => "Left arm", Placement.RightArm => "Right arm", Placement.Face => "Face", _ => p.ToString()
         };
@@ -2214,8 +2221,9 @@ namespace Inkubator.Editor
         {
             int dropped = Preview.TrimmedStockCount;
             if (dropped <= 0) return string.Empty;
-            return "  (" + dropped + " of the character's own tattoo" + (dropped == 1 ? "" : "s") +
-                   " hidden - only " + Preview.BodySlots + " body layers render at once)";
+            return dropped == 1
+                ? L10n.T("  ({0} of the character's own tattoo hidden - only {1} body layers render at once)", dropped, Preview.BodySlots)
+                : L10n.T("  ({0} of the character's own tattoos hidden - only {1} body layers render at once)", dropped, Preview.BodySlots);
         }
         private static void ClearScreen() { ClearScrollers(); if (_screen != null) { UnityEngine.Object.Destroy(_screen); _screen = null; } }
 
