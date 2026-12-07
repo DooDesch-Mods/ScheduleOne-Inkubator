@@ -21,7 +21,7 @@
 ![Status](https://img.shields.io/badge/status-working-brightgreen)
 [![Discord](https://mods.doodesch.de/img/badge.svg)](https://mods.doodesch.de) [![Polyfill](https://polyfill.doomods.com/badge/inkubator.svg)](https://polyfill.doomods.com/mod/inkubator)
 
-[![MLVScan Inkubator.dll](https://mlvscan.com/attestations/att_d18U-cxNERssOi-fogrKJmn3/badge.svg)](https://mlvscan.com/attestations/att_d18U-cxNERssOi-fogrKJmn3)
+[![MLVScan Inkubator.dll](https://mlvscan.com/attestations/att_nVBybDsaMiyMNAgj45l_j9Vb/badge.svg)](https://mlvscan.com/attestations/att_nVBybDsaMiyMNAgj45l_j9Vb)
 
 ## Features
 
