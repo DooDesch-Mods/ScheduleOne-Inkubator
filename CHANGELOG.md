@@ -3,6 +3,14 @@
 All notable changes to Inkubator are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-07
+
+### Changed
+
+- Ready for game update 0.4.8 (also runs on 0.4.7).
+- Texts follow the game language: German, French, Spanish, Italian, Portuguese, Japanese and Chinese.
+- Needs Side Hustle 3.5.0.
+
 ## [1.0.5] - 2026-10-14
 
 ### Fixed

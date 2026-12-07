@@ -13,7 +13,7 @@
 > [S1API](https://github.com/ifBars/S1API) and launched through the
 > [Side Hustle](https://www.nexusmods.com/schedule1/mods/2232) hub.
 
-![Version](https://img.shields.io/badge/version-1.0.4-blue)
+![Version](https://img.shields.io/badge/version-1.1.0-blue)
 ![Game](https://img.shields.io/badge/game-Schedule%20I-purple)
 ![MelonLoader](https://img.shields.io/badge/MelonLoader-0.7.3+-green)
 ![S1API](https://img.shields.io/badge/S1API-required-orange)
@@ -39,7 +39,7 @@
 | Schedule I | IL2CPP, current Steam public build |
 | MelonLoader | 0.7.3+ |
 | S1API | [ifBars/S1API_Forked](https://github.com/ifBars/S1API) (pulled in as a dependency) |
-| Side Hustle | [Side Hustle](https://www.nexusmods.com/schedule1/mods/2232) - the main-menu hub Inkubator launches from |
+| Side Hustle 3.5.0+ | [Side Hustle](https://www.nexusmods.com/schedule1/mods/2232) - the main-menu hub Inkubator launches from |
 | Inkorporated | [Inkorporated](https://www.nexusmods.com/schedule1/mods/2214) - only needed to *use* the packs you export, not to run the editor |
 
 ## Installation
