@@ -14,7 +14,7 @@ export a complete, ready-to-publish [Inkorporated](https://thunderstore.io/c/sch
 tattoo mod - manifest, license and a resized icon included. Built on [S1API](https://github.com/ifBars/S1API)
 and launched through the Side Hustle hub.
 
-![Version](https://img.shields.io/badge/version-1.0.4-blue)
+![Version](https://img.shields.io/badge/version-1.1.0-blue)
 ![Game](https://img.shields.io/badge/game-Schedule%20I-purple)
 ![MelonLoader](https://img.shields.io/badge/MelonLoader-0.7.3+-green)
 ![S1API](https://img.shields.io/badge/S1API-required-orange)
@@ -35,7 +35,7 @@ and launched through the Side Hustle hub.
 - Schedule I (IL2CPP, current Steam public build)
 - MelonLoader 0.7.3+
 - S1API (ifBars/S1API_Forked) - pulled in as a dependency
-- Side Hustle - the main-menu hub Inkubator launches from
+- Side Hustle 3.5.0+ - the main-menu hub Inkubator launches from
 - Inkorporated - only needed to *use* the packs you export, not to run the editor
 
 ## How it works
