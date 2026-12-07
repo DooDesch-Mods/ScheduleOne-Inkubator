@@ -80,6 +80,9 @@
     <SideHustlePath>$(WorkspaceLibPath)/$(Backend)/sidehustle/SideHustle.dll</SideHustlePath>
   </PropertyGroup>
 
+  <!-- Shared gettext-style localization (DooDesch.Localization.L10n): linked source plus embedded Localization/*.json. Must come after the Workspace Remove above and after WorkspaceLibPath is set. -->
+  <Import Project="$(WorkspaceLibPath)/../build/L10n.props" Condition="Exists('$(WorkspaceLibPath)/../build/L10n.props')" />
+
   <!-- Release: drop the DEBUG-only dev tooling from the compile entirely. -->
   <ItemGroup Condition="'$(Configuration)' == 'Release'">
     <Compile Remove="Dev/**" />

@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -46,7 +47,7 @@ namespace Inkubator.Editor
             {
                 if (project == null || project.Tattoos == null || project.Tattoos.Count == 0)
                 {
-                    result.Warnings.Add("Project has no tattoos to export.");
+                    result.Warnings.Add(L10n.T("Project has no tattoos to export."));
                     return result;
                 }
 
@@ -65,18 +66,18 @@ namespace Inkubator.Editor
                 {
                     if (entry.Decals == null || entry.Decals.Count == 0) continue;   // empties are not shop entries (never claim an id or ship a blank PNG)
                     string id = ShopId(project, entry);
-                    if (!usedIds.Add(id)) { result.Warnings.Add("Duplicate tattoo id '" + id + "' skipped."); continue; }
+                    if (!usedIds.Add(id)) { result.Warnings.Add(L10n.T("Duplicate tattoo id '{0}' skipped.", id)); continue; }
 
                     if (!Placements.TryParse(entry.Placement, out Placement placement))
                     {
-                        result.Warnings.Add("Tattoo '" + id + "' has invalid placement '" + entry.Placement + "', defaulting to chest.");
+                        result.Warnings.Add(L10n.T("Tattoo '{0}' has invalid placement '{1}', defaulting to chest.", id, entry.Placement));
                         placement = Placement.Chest;
                     }
 
                     string file = id + ".png";
                     if (!Baker.BakeToFile(project, entry, Path.Combine(packDir, file)))
                     {
-                        result.Warnings.Add("Failed to bake tattoo '" + id + "'.");
+                        result.Warnings.Add(L10n.T("Failed to bake tattoo '{0}'.", id));
                         continue;
                     }
 
@@ -93,7 +94,7 @@ namespace Inkubator.Editor
 
                 if (manifestTattoos.Count == 0)
                 {
-                    result.Warnings.Add("No tattoos baked; export aborted.");
+                    result.Warnings.Add(L10n.T("No tattoos baked; export aborted."));
                     return result;
                 }
 
@@ -138,7 +139,7 @@ namespace Inkubator.Editor
             }
             catch (Exception e)
             {
-                result.Warnings.Add("Export error: " + e.Message);
+                result.Warnings.Add(L10n.T("Export error: {0}", e.Message));
                 Core.Log?.Warning("[export] " + e);
                 return result;
             }
@@ -154,18 +155,18 @@ namespace Inkubator.Editor
         public static List<(Severity, string)> Validate(Project p)
         {
             var issues = new List<(Severity, string)>();
-            if (p == null) { issues.Add((Severity.Error, "No project loaded.")); return issues; }
+            if (p == null) { issues.Add((Severity.Error, L10n.T("No project loaded."))); return issues; }
 
             if (string.IsNullOrWhiteSpace(p.Name))
-                issues.Add((Severity.Error, "Pack name is empty."));
+                issues.Add((Severity.Error, L10n.T("Pack name is empty.")));
 
             int withDecals = 0;
             if (p.Tattoos != null) foreach (var t in p.Tattoos) if (t.Decals != null && t.Decals.Count > 0) withDecals++;
             if (withDecals == 0)
-                issues.Add((Severity.Error, "No tattoo has an image yet - add at least one image to a tattoo."));
+                issues.Add((Severity.Error, L10n.T("No tattoo has an image yet - add at least one image to a tattoo.")));
 
             if (string.IsNullOrWhiteSpace(p.Author))
-                issues.Add((Severity.Warning, "No author set - the pack and LICENSE will say 'Unknown'."));
+                issues.Add((Severity.Warning, L10n.T("No author set - the pack and LICENSE will say 'Unknown'.")));
 
             // Duplicate derived ids would be silently skipped by Export (only the first ships).
             if (p.Tattoos != null)
@@ -176,12 +177,12 @@ namespace Inkubator.Editor
                     if (t.Decals == null || t.Decals.Count == 0) continue;
                     string id = ShopId(p, t);
                     if (!seen.Add(id))
-                        issues.Add((Severity.Warning, "Duplicate shop id '" + id + "' - two tattoos share the same name; rename one."));
+                        issues.Add((Severity.Warning, L10n.T("Duplicate shop id '{0}' - two tattoos share the same name; rename one.", id)));
                 }
             }
 
             if (!string.IsNullOrWhiteSpace(p.Description) && p.Description.Trim().Length > 250)
-                issues.Add((Severity.Warning, "Description is " + p.Description.Trim().Length + " chars - Thunderstore will cut it to 250."));
+                issues.Add((Severity.Warning, L10n.T("Description is {0} chars - Thunderstore will cut it to 250.", p.Description.Trim().Length)));
 
             // Free (price 0) is valid, but surface it so a forgotten price is not shipped silently.
             if (p.Tattoos != null)
@@ -196,11 +197,11 @@ namespace Inkubator.Editor
             {
                 string u = p.WebsiteUrl.Trim();
                 if (!u.StartsWith("http://", StringComparison.OrdinalIgnoreCase) && !u.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
-                    issues.Add((Severity.Warning, "Website URL should start with https://"));
+                    issues.Add((Severity.Warning, L10n.T("Website URL should start with https://")));
             }
 
             if (string.IsNullOrWhiteSpace(p.IconSource))
-                issues.Add((Severity.Info, "No icon picked - a placeholder icon.png will be generated."));
+                issues.Add((Severity.Info, L10n.T("No icon picked - a placeholder icon.png will be generated.")));
 
             return issues;
         }
@@ -291,9 +292,9 @@ Made with Inkubator. Add your own support / contact info here before publishing.
                         byte[] png = ImageConversion.EncodeToPNG(out256);
                         if (png != null && png.Length > 0) { File.WriteAllBytes(path, png); return; }
                     }
-                    result.Warnings.Add("Could not read the chosen icon; a placeholder icon.png was written instead.");
+                    result.Warnings.Add(L10n.T("Could not read the chosen icon; a placeholder icon.png was written instead."));
                 }
-                catch (Exception e) { Core.Log?.Warning("[export] icon source: " + e.Message); result.Warnings.Add("Could not read the chosen icon; a placeholder icon.png was written instead."); }
+                catch (Exception e) { Core.Log?.Warning("[export] icon source: " + e.Message); result.Warnings.Add(L10n.T("Could not read the chosen icon; a placeholder icon.png was written instead.")); }
                 finally { if (scaled != null) UnityEngine.Object.Destroy(scaled); if (chosen != null) UnityEngine.Object.Destroy(chosen); }
             }
 
@@ -303,11 +304,11 @@ Made with Inkubator. Add your own support / contact info here before publishing.
             {
                 icon = SolidIcon(256, new Color(0.10f, 0.12f, 0.14f, 1f));
                 byte[] png = ImageConversion.EncodeToPNG(icon);
-                if (png == null || png.Length == 0) { result.Warnings.Add("Could not generate icon.png - add your own 256x256 icon before uploading."); return; }
+                if (png == null || png.Length == 0) { result.Warnings.Add(L10n.T("Could not generate icon.png - add your own 256x256 icon before uploading.")); return; }
                 File.WriteAllBytes(path, png);
                 result.Warnings.Add("A placeholder icon.png was generated - pick or add your own 256x256 art before uploading.");
             }
-            catch (Exception e) { Core.Log?.Warning("[export] icon: " + e.Message); result.Warnings.Add("Could not generate icon.png - add your own 256x256 icon before uploading."); }
+            catch (Exception e) { Core.Log?.Warning("[export] icon: " + e.Message); result.Warnings.Add(L10n.T("Could not generate icon.png - add your own 256x256 icon before uploading.")); }
             finally { if (icon != null) UnityEngine.Object.Destroy(icon); }
         }
 
@@ -321,6 +322,18 @@ Made with Inkubator. Add your own support / contact info here before publishing.
                 case "CC-BY-4.0": return "CC BY 4.0";
                 case "CC0-1.0": return "CC0 1.0 (public domain)";
                 default: return "All rights reserved";
+            }
+        }
+
+        // Same as LicenseLabel, translated for the review screen (LicenseLabel stays English for the exported files).
+        public static string LicenseLabelShown(string token)
+        {
+            switch ((token ?? "").Trim())
+            {
+                case "MIT": return "MIT";
+                case "CC-BY-4.0": return "CC BY 4.0";
+                case "CC0-1.0": return L10n.T("CC0 1.0 (public domain)");
+                default: return L10n.T("All rights reserved");
             }
         }
 

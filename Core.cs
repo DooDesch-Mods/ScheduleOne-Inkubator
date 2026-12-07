@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using MelonLoader;
 using SideHustle;
 using UnityEngine;
@@ -30,7 +31,7 @@ namespace Inkubator
                 {
                     Id = "doodesch.inkubator",
                     DisplayName = "Inkubator",
-                    Description = "Design and export custom tattoo mods.",
+                    Description = L10n.T("Design and export custom tattoo mods."),
                     Author = "DooDesch",
                     Support = GamemodeSupport.Singleplayer,
                     Surface = GamemodeSurface.MenuSpace,
