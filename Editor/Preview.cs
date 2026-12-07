@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DooDesch.Compat;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using Il2CppScheduleOne.Core.Avatar.Properties;
 using UnityEngine;
@@ -153,7 +154,8 @@ namespace Inkubator.Editor
             CoreObject template = UnityEngine.Object.Instantiate(stock, _templateHolder.transform);
             template.gameObject.name = id;
             template._id = id;
-            template._name = "Inkubator " + Placements.Token(placement);
+            // 0.4.7: _name string; 0.4.8: _localizedName LocalizableString without a setter.
+            GameCompat.SetText(template, "Inkubator " + Placements.Token(placement), "_name", "_localizedName");
 
             var shared = template._layers;
             var own = new Il2CppSystem.Collections.Generic.List<CoreLayer>();
