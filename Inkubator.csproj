@@ -28,6 +28,10 @@
   <Import Project="$(MSBuildThisFileDirectory)../Workspace/build/Deploy.props" Condition="Exists('$(MSBuildThisFileDirectory)../Workspace/build/Deploy.props')" />
   <Import Project="$(MSBuildThisFileDirectory)Workspace/build/Deploy.props" Condition="Exists('$(MSBuildThisFileDirectory)Workspace/build/Deploy.props')" />
 
+  <!-- DooDesch.Compat.GameCompat: reaches game members that differ between 0.4.7 and 0.4.8 by name at runtime. -->
+  <Import Project="$(MSBuildThisFileDirectory)../Workspace/build/GameCompat.props" Condition="Exists('$(MSBuildThisFileDirectory)../Workspace/build/GameCompat.props')" />
+  <Import Project="$(MSBuildThisFileDirectory)Workspace/build/GameCompat.props" Condition="Exists('$(MSBuildThisFileDirectory)Workspace/build/GameCompat.props')" />
+
   <!--
     Inkubator - MelonLoader IL2CPP in-game 3D tattoo editor for Schedule I.
     Registers as a singleplayer "gamemode" with Side Hustle. Launched from the main-menu hub, it runs as a
