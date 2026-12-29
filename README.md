@@ -4,6 +4,8 @@
 
 **Download:** [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2233) · [Thunderstore](https://thunderstore.io/c/schedule-i/p/DooDesch/Inkubator/) · [GitHub Releases](https://github.com/DooDesch-Mods/ScheduleOne-Inkubator/releases)
 
+> 🕕 **Updates on Thunderstore:** To avoid flooding Thunderstore with small releases, I upload there at most once a day, so it can be a bit behind. If you want the newest version right away, get it from [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2233) or [GitHub](https://github.com/DooDesch-Mods/ScheduleOne-Inkubator/releases/latest).
+
 📖 **Documentation:** [docs.doodesch.de/mods/inkubator/](https://docs.doodesch.de/mods/inkubator/)
 
 > Make a tattoo pack without ever leaving the game. Inkubator opens a 3D tattoo editor right from

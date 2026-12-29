@@ -8,6 +8,8 @@
 > - **Sideload:** [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2360) · [GitHub](https://github.com/DooDesch-Mods/ScheduleOne-Sideload/releases/latest)
 > - **WhatsDab:** [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2361) · [GitHub](https://github.com/DooDesch-Mods/ScheduleOne-WhatsDab/releases/latest)
 
+> 🕕 **Updates on Thunderstore:** To avoid flooding Thunderstore with small releases, I upload there at most once a day, so it can be a bit behind. If you want the newest version right away, get it from [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2233) or [GitHub](https://github.com/DooDesch-Mods/ScheduleOne-Inkubator/releases/latest).
+
 **Make a tattoo pack without ever leaving the game.** Inkubator opens a 3D tattoo editor right from the main
 menu: import your PNGs, place and scale them on the character, preview them live on the real menu rig, and
 export a complete, ready-to-publish [Inkorporated](https://thunderstore.io/c/schedule-i/p/DooDesch/Inkorporated/)
